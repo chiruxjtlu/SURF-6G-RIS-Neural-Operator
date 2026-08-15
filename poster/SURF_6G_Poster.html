@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>SURF 6G Project Poster - RIS Channel Estimation via Neural Operators</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    line-height: 1.5;
+  }
+  .poster {
+    width: 1200px;
+    margin: 20px auto;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    padding: 30px 40px;
+  }
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 25px 40px;
+    margin: -30px -40px 25px -40px;
+    text-align: center;
+    border-bottom: 5px solid #e94560;
+  }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .header h2 {
+    font-size: 18px;
+    font-weight: 400;
+    color: #a0c4ff;
+    margin-bottom: 12px;
+  }
+  .authors {
+    font-size: 15px;
+    color: #e0e0e0;
+  }
+  .authors strong { color: #fff; }
+  .institution {
+    font-size: 14px;
+    color: #a0c4ff;
+    margin-top: 8px;
+  }
+
+  /* Layout */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 22px;
+  }
+  .column { display: flex; flex-direction: column; gap: 18px; }
+
+  /* Section boxes */
+  .section {
+    background: #fafbfc;
+    border-radius: 8px;
+    border-left: 4px solid #0f3460;
+    padding: 16px 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .section h3 {
+    font-size: 17px;
+    color: #0f3460;
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e94560;
+    display: inline-block;
+  }
+  .section p, .section li {
+    font-size: 13px;
+    color: #333;
+    text-align: justify;
+  }
+  .section ul { padding-left: 18px; }
+  .section li { margin-bottom: 4px; }
+
+  /* Highlight box */
+  .highlight {
+    background: linear-gradient(135deg, #e94560 0%, #c73e54 100%);
+    color: white;
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .highlight h4 { font-size: 15px; margin-bottom: 6px; }
+  .highlight .big-num {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .highlight .label { font-size: 12px; opacity: 0.9; }
+
+  /* Images */
+  .fig {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    margin: 8px 0;
+  }
+  .fig-caption {
+    font-size: 11px;
+    color: #666;
+    text-align: center;
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 8px 0;
+  }
+  th {
+    background: #0f3460;
+    color: white;
+    padding: 6px 8px;
+    text-align: center;
+    font-weight: 600;
+  }
+  td {
+    padding: 5px 8px;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  tr:nth-child(even) { background: #f4f7fa; }
+  .best { color: #27ae60; font-weight: bold; }
+  .good { color: #2980b9; font-weight: bold; }
+
+  /* Two-col within section */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* Workflow */
+  .workflow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .wf-step {
+    background: #0f3460;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .wf-arrow { color: #e94560; font-size: 18px; font-weight: bold; }
+
+  /* Footer */
+  .footer {
+    margin-top: 20px;
+    padding: 14px 20px;
+    background: #1a1a2e;
+    color: #a0c4ff;
+    border-radius: 6px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  /* Method cards */
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .method-card {
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+  }
+  .method-card.mlp { border-color: #2ecc71; }
+  .method-card.cnn { border-color: #3498db; }
+  .method-card.fno { border-color: #e74c3c; }
+  .method-card h4 { font-size: 14px; margin-bottom: 6px; }
+  .method-card p { font-size: 11px; color: #555; }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <h1>Neural Operator Learning for RIS Channel Estimation in 6G Networks</h1>
+    <h2>CNN vs Fourier Neural Operator (FNO) vs MLP: A Comparative Study</h2>
+    <div class="authors">
+      <strong>丁彥博</strong> (CNN Implementation) · 
+      <strong>張碩</strong> (FNO Implementation) · 
+      <strong>Xue 昕然</strong> &amp; <strong>李浩銘</strong> (FNO Theory &amp; Derivation)
+    </div>
+    <div class="institution">
+      SURF 6G Project | Xi'an Jiaotong-Liverpool University (XJTLU) | Summer 2026
+    </div>
+  </div>
+
+  <!-- ===== MAIN GRID ===== -->
+  <div class="main-grid">
+
+    <!-- ===== LEFT COLUMN ===== -->
+    <div class="column">
+
+      <!-- Introduction -->
+      <div class="section">
+        <h3>1. Introduction &amp; Motivation</h3>
+        <p>
+          <strong>Reconfigurable Intelligent Surface (RIS)</strong> is a key enabler for 6G wireless networks, 
+          capable of dynamically manipulating electromagnetic waves to enhance signal coverage and capacity.
+        </p>
+        <p style="margin-top:6px">
+          The core challenge is <strong>real-time RIS phase configuration</strong>: given the channel state 
+          information (CSI), determine the optimal phase shifts for each RIS element to maximize signal strength.
+        </p>
+        <p style="margin-top:6px">
+          Traditional optimization methods are computationally expensive. This project explores 
+          <strong>neural operators</strong> (CNN, FNO, MLP) as fast surrogate models for RIS phase prediction.
+        </p>
+      </div>
+
+      <!-- Problem Formulation -->
+      <div class="section">
+        <h3>2. Problem Formulation</h3>
+        <p><strong>Input:</strong> Channel matrix <strong>H</strong> ∈ ℂ<sup>N×M</sup></p>
+        <p><strong>Output:</strong> RIS phase configuration <strong>θ</strong> ∈ [-π, π]<sup>N</sup></p>
+        <p style="margin-top:6px"><strong>Goal:</strong> Learn operator <em>𝒢</em>: H → θ</p>
+        <p style="margin-top:6px; font-size:12px; background:#eef; padding:6px; border-radius:4px;">
+          Loss: <strong>Circular MSE</strong> = ||wrap(θ<sub>pred</sub> − θ<sub>true</sub>)||²
+        </p>
+      </div>
+
+      <!-- Key Metrics -->
+      <div class="section">
+        <h3>3. Evaluation Metrics</h3>
+        <ul>
+          <li><strong>Wrapped MAE</strong>: Mean absolute error in [-π, π]</li>
+          <li><strong>Wrapped RMSE</strong>: Root mean squared error</li>
+          <li><strong>Phase Coherence</strong>: |E[e<sup>j(θ<sub>pred</sub>−θ<sub>true</sub>)</sup>]|</li>
+          <li><strong>Inference Speed</strong>: ms per sample</li>
+          <li><strong>Training Time</strong>: Wall-clock hours</li>
+        </ul>
+      </div>
+
+      <!-- Workflow -->
+      <div class="section">
+        <h3>4. Project Workflow</h3>
+        <div class="workflow">
+          <span class="wf-step">Data Gen</span>
+          <span class="wf-arrow">→</span>
+          <span class="wf-step">MLP Baseline</span>
+          <span class="wf-arrow">→</span>
+          <span class="wf-step">CNN</span>
+          <span class="wf-arrow">→</span>
+          <span class="wf-step">FNO</span>
+          <span class="wf-arrow">→</span>
+          <span class="wf-step">Noise Test</span>
+        </div>
+      </div>
+
+      <!-- Method Comparison -->
+      <div class="section">
+        <h3>5. Three Methods Compared</h3>
+        <div class="method-grid">
+          <div class="method-card mlp">
+            <h4>MLP</h4>
+            <p>Fully connected<br>Simple baseline<br>Fast training</p>
+          </div>
+          <div class="method-card cnn">
+            <h4>CNN</h4>
+            <p>Convolutional layers<br>Local feature extraction<br>Good accuracy</p>
+          </div>
+          <div class="method-card fno">
+            <h4>FNO</h4>
+            <p>Fourier transform<br>Global convolution<br>Resolution invariant</p>
+          </div>
+        </div>
+        <img src="fig7_radar_comparison.png" class="fig" alt="Radar comparison">
+        <p class="fig-caption">Fig. 1: Multi-dimensional comparison of CNN, FNO, and MLP</p>
+      </div>
+
+    </div>
+
+    <!-- ===== CENTER COLUMN ===== -->
+    <div class="column">
+
+      <!-- CNN Results -->
+      <div class="section">
+        <h3>6. CNN Results: N=64 vs N=128</h3>
+        <p style="font-size:12px; margin-bottom:8px;">
+          CNN successfully learned the phase mapping with <strong>phase coherence > 0.9998</strong> in clean scenarios.
+          N=128 offers marginal accuracy gains at significant computational cost.
+        </p>
+        <img src="fig1_cnn_mae_comparison.png" class="fig" alt="CNN MAE comparison">
+        <p class="fig-caption">Fig. 2: Wrapped MAE across SNR levels (lower is better)</p>
+        
+        <img src="fig2_phase_coherence.png" class="fig" alt="Phase coherence">
+        <p class="fig-caption">Fig. 3: Phase coherence across SNR levels (higher is better)</p>
+      </div>
+
+      <!-- Comprehensive Results -->
+      <div class="section">
+        <h3>7. Comprehensive Results Summary</h3>
+        <img src="fig9_comprehensive_results.png" class="fig" alt="Comprehensive results">
+        <p class="fig-caption">Fig. 4: Six-panel summary of CNN performance (MAE, Phase Coherence, Efficiency, Robustness, Improvement, RMSE)</p>
+      </div>
+
+      <!-- Efficiency -->
+      <div class="section">
+        <h3>8. Efficiency Analysis</h3>
+        <img src="fig3_time_comparison.png" class="fig" alt="Time comparison">
+        <p class="fig-caption">Fig. 5: Training time and inference latency comparison</p>
+        <table>
+          <tr><th>Metric</th><th>N=64</th><th>N=128</th><th>Ratio</th></tr>
+          <tr><td>Training Time</td><td>~1.4 h</td><td>~6.9 h</td><td>4.8×</td></tr>
+          <tr><td>Inference Speed</td><td>1.65 ms</td><td>31.9 ms</td><td>19×</td></tr>
+          <tr><td>Parameters</td><td>75,810</td><td>75,810</td><td>1×</td></tr>
+          <tr><td>Model Size</td><td>316 KB</td><td>316 KB</td><td>1×</td></tr>
+        </table>
+      </div>
+
+      <!-- Key Findings -->
+      <div class="two-col">
+        <div class="highlight">
+          <h4>🎯 Best Clean MAE</h4>
+          <div class="big-num">0.28°</div>
+          <div class="label">CNN N=128 @ Clean</div>
+        </div>
+        <div class="highlight">
+          <h4>⚡ Fastest Inference</h4>
+          <div class="big-num">1.65 ms</div>
+          <div class="label">CNN N=64 per sample</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== RIGHT COLUMN ===== -->
+    <div class="column">
+
+      <!-- FNO Architecture -->
+      <div class="section">
+        <h3>9. Fourier Neural Operator (FNO)</h3>
+        <p>
+          FNO learns mappings between <strong>function spaces</strong> via global convolutions in the 
+          <strong>Fourier domain</strong>, enabling:
+        </p>
+        <ul>
+          <li><strong>Zero-shot super-resolution</strong></li>
+          <li><strong>Resolution invariance</strong></li>
+          <li><strong>Global dependency capture</strong></li>
+        </ul>
+        <img src="fig6_fno_architecture.png" class="fig" alt="FNO architecture">
+        <p class="fig-caption">Fig. 6: FNO architecture with lifting, Fourier layers, and projection</p>
+      </div>
+
+      <!-- Discussion -->
+      <div class="section">
+        <h3>10. Key Findings &amp; Discussion</h3>
+        <ul>
+          <li><strong>CNN succeeded</strong> where it previously failed (MAE: 89° → 0.36°), likely due to 
+          circular loss and correct wrapped-phase labels.</li>
+          <li><strong>N=128 is not cost-effective</strong>: 4.8× training time and 19× inference latency for 
+          only 22% accuracy improvement (clean) and 1.3% (0dB).</li>
+          <li><strong>Model capacity is the bottleneck</strong>: N=64 and N=128 share the same 75K parameters, 
+          explaining limited N=128 gains.</li>
+          <li><strong>Noise robustness degrades linearly</strong> with SNR for both resolutions.</li>
+          <li><strong>FNO's advantage</strong> lies in zero-shot super-resolution and theoretical guarantees, 
+          but requires careful 2D implementation for planar RIS arrays.</li>
+        </ul>
+      </div>
+
+      <!-- Results Table -->
+      <div class="section">
+        <h3>11. Numerical Results</h3>
+        <table>
+          <tr>
+            <th>Scenario</th>
+            <th>CNN N=64<br>MAE (rad)</th>
+            <th>CNN N=128<br>MAE (rad)</th>
+          </tr>
+          <tr><td>Clean</td><td class="good">0.0063</td><td class="best">0.0049</td></tr>
+          <tr><td>20 dB</td><td>0.0684</td><td class="best">0.0650</td></tr>
+          <tr><td>10 dB</td><td>0.1339</td><td class="best">0.1309</td></tr>
+          <tr><td>5 dB</td><td>0.1930</td><td class="best">0.1899</td></tr>
+          <tr><td>0 dB</td><td>0.2874</td><td class="best">0.2837</td></tr>
+        </table>
+      </div>
+
+      <!-- Future Work -->
+      <div class="section">
+        <h3>12. Future Work</h3>
+        <ul>
+          <li><strong>N=1024 CNN</strong>: Scale up resolution with increased model capacity (500K-2M params)</li>
+          <li><strong>SVD Preprocessing</strong>: Reduce dimensionality via singular value decomposition before neural operator</li>
+          <li><strong>2D FNO</strong>: Implement 2D FFT for planar RIS arrays (currently 1D)</li>
+          <li><strong>Channel Obstacles</strong>: Test robustness with partial RIS element failures</li>
+          <li><strong>Fair Comparison</strong>: Unified data pipeline and evaluation for CNN vs FNO</li>
+        </ul>
+      </div>
+
+      <!-- Conclusion -->
+      <div class="section">
+        <h3>13. Conclusion</h3>
+        <p>
+          This project demonstrates that <strong>neural operators can effectively learn RIS phase configurations</strong> 
+          from channel state information. CNN achieves excellent accuracy (0.36° MAE) with fast inference (1.65 ms), 
+          while FNO offers unique advantages in resolution scalability. Future work will scale to N=1024, 
+          incorporate SVD preprocessing, and validate under realistic channel conditions.
+        </p>
+      </div>
+
+      <!-- References -->
+      <div class="section">
+        <h3>References</h3>
+        <p style="font-size:11px">
+          [1] Z. Li et al., "Fourier Neural Operator for Parametric PDEs," ICLR 2021.<br>
+          [2] N. Kovachki et al., "Neural Operator: Learning Maps Between Function Spaces," 2023.<br>
+          [3] S. L. Brunton, "Physics-Informed Machine Learning," YouTube Lecture Series.<br>
+          [4] Y. Zang et al., "DL4PDEs," TUM Course Materials, 2025.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    SURF 6G Project | Xi'an Jiaotong-Liverpool University | Summer 2026 |
+    Advisors: Dr. Chiru Yang |
+    Contact: chiru.yang@xjtlu.edu.cn
+  </div>
+
+</div>
+
+</body>
+</html>
